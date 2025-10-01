@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สรุปการนำเข้า Landuse โรงงานน้ำตาลราชสีมา 2568/69</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+Thai:wght@100..900&display=swap');
+        
+        /* Spring/Summer Pastel Theme */
+        :root {
+            --color-primary: #A8E6CF; /* Mint Green */
+            --color-secondary: #FFD3B5; /* Light Peach */
+            --color-accent: #DCBCEB; /* Pale Lavender */
+            --color-background: #F4F9F4; /* Very Light Cream */
+            --color-text: #333333;
+        }
+
+        body {
+            font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text);
+        }
+
+        .tab-button {
+            transition: all 0.2s;
+        }
+        .tab-button.active {
+            background-color: var(--color-secondary);
+            color: var(--color-text);
+            font-weight: 600;
+            border-bottom: 4px solid var(--color-accent);
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+        }
+        
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-text);
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #8ce0c0; /* Darker Mint */
+        }
+
+        /* Custom scrollbar for better aesthetics */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #DCBCEB; /* Pale Lavender */
+            border-radius: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background-color: #F4F9F4; /* Light Cream */
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <div id="app" class="max-w-7xl mx-auto p-4 md:p-8">
+        <!-- Header -->
+        <header class="mb-8">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-center" style="color: #4CAF50;">
+                สรุปการนำเข้า Landuse โรงงานน้ำตาลราชสีมา
+            </h1>
+            <p class="text-center text-lg mt-1" style="color: #6A1B9A;">
+                ปีการผลิต 2568/69
+            </p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="flex flex-col md:flex-row mb-8 card p-2 justify-center" style="border-bottom: 4px solid var(--color-primary);">
+            <button id="tab-home-btn" onclick="showTab('home')" class="tab-button active flex-1 py-3 px-4 text-sm md:text-base rounded-lg m-1">
+                1. บันทึกข้อมูล (หน้าแรก)
+            </button>
+            <button id="tab-dashboard-btn" onclick="showTab('dashboard')" class="tab-button flex-1 py-3 px-4 text-sm md:text-base rounded-lg m-1">
+                2. Dashboard (สรุปข้อมูล)
+            </button>
+            <button id="tab-manage-btn" onclick="showTab('manage')" class="tab-button flex-1 py-3 px-4 text-sm md:text-base rounded-lg m-1">
+                3. จัดการข้อมูล (แก้ไข/ลบ)
+            </button>
+        </div>
+
+        <!-- Content Area -->
+        <div id="content-area">
+            
+            <!-- 1. Data Entry Tab (Home) -->
+            <div id="home-tab" class="tab-content">
+                <div class="card p-6 md:p-10">
+                    <h2 class="text-2xl font-semibold mb-6 border-b pb-2" style="border-color: var(--color-primary);">บันทึกข้อมูล Landuse ใหม่</h2>
+                    
+                    <form id="landuse-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- แผนก (Department) -->
+                        <div>
+                            <label for="department" class="block text-sm font-medium mb-2">1. แผนก <span class="text-red-500">*</span></label>
+                            <select id="department" name="department" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-2 focus:ring-offset-2" style="border-color: #DCBCEB; outline-color: var(--color-primary);">
+                                <option value="" disabled selected>--- เลือกแผนก ---</option>
+                                <option value="แผนก 1">แผนก 1</option>
+                                <option value="แผนก 2">แผนก 2</option>
+                                <option value="แผนก 3">แผนก 3</option>
+                                <option value="แผนก 4">แผนก 4</option>
+                                <option value="แผนก 5">แผนก 5</option>
+                                <option value="แผนก 6">แผนก 6</option>
+                                <option value="แผนก 7">แผนก 7</option>
+                                <option value="แผนก 8">แผนก 8</option>
+                                <option value="แผนก 9">แผนก 9</option>
+                            </select>
+                        </div>
+
+                        <!-- รหัสพนักงาน (Employee ID) -->
+                        <div>
+                            <label for="employeeId" class="block text-sm font-medium mb-2">2. รหัสพนักงาน <span class="text-red-500">*</span></label>
+                            <select id="employeeId" name="employeeId" required disabled class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-offset-2 bg-gray-100" style="border-color: #DCBCEB; outline-color: var(--color-primary);">
+                                <option value="" disabled selected>--- เลือกรหัสพนักงาน (ต้องเลือกแผนกก่อน) ---</option>
+                            </select>
+                        </div>
+                        
+                        <!-- ประเภทพืช (Plant Type) -->
+                        <div>
+                            <label for="plantType" class="block text-sm font-medium mb-2">3. ประเภทพืช <span class="text-red-500">*</span></label>
+                            <select id="plantType" name="plantType" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-offset-2" style="border-color: #DCBCEB; outline-color: var(--color-primary);">
+                                <option value="" disabled selected>--- เลือกประเภทพืช ---</option>
+                                <option value="อ้อยGPS">อ้อยGPS</option>
+                                <option value="อ้อยGPSพืชอื่น">อ้อยGPSพืชอื่น</option>
+                                <option value="อ้อยทั่วไป">อ้อยทั่วไป</option>
+                                <option value="มันสำปะหลัง">มันสำปะหลัง</option>
+                                <option value="นาข้าว">นาข้าว</option>
+                                <option value="อื่นๆ">อื่นๆ</option>
+                            </select>
+                        </div>
+                        
+                        <!-- จำนวนแปลง (Plot Count) -->
+                        <div>
+                            <label for="plotCount" class="block text-sm font-medium mb-2">4. จำนวนแปลง <span class="text-red-500">*</span></label>
+                            <input type="text" id="plotCount" name="plotCount" required inputmode="numeric" placeholder="ตัวอย่าง: 50" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-offset-2" style="border-color: #DCBCEB; outline-color: var(--color-primary);">
+                        </div>
+
+                        <!-- พื้นที่ไร่ (Area Rai) -->
+                        <div class="md:col-span-2">
+                            <label for="areaRai" class="block text-sm font-medium mb-2">5. พื้นที่ไร่ (ไร่) <span class="text-red-500">*</span></label>
+                            <input type="text" id="areaRai" name="areaRai" required inputmode="decimal" placeholder="ตัวอย่าง: 1,500.50" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-offset-2 text-2xl font-bold" style="border-color: #FFD3B5; outline-color: var(--color-primary);">
+                            <p class="text-xs text-gray-500 mt-1">กรุณากรอกตัวเลข (รองรับทศนิยม 2 ตำแหน่ง และมีเครื่องหมาย , กั้นหลัก)</p>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="md:col-span-2 mt-4">
+                            <button type="submit" class="btn-primary w-full py-4 text-lg font-semibold rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                                บันทึกข้อมูล
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 2. Dashboard Tab -->
+            <div id="dashboard-tab" class="tab-content hidden">
+                <div class="grid grid-cols-1 gap-6"> 
+                    <!-- Part 1: Area Summary & Pie Chart (Full Width) -->
+                    <div class="card p-6 md:p-8">
+                        <h2 class="text-2xl font-semibold mb-6 border-b pb-2" style="border-color: var(--color-accent);">สรุปสัดส่วนพื้นที่ Landuse รวม (ไร่)</h2>
+                        
+                        <!-- Chart container -->
+                        <div class="h-96">
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                        
+                        <!-- Summary Table -->
+                        <div id="summary-table" class="mt-8 overflow-x-auto custom-scrollbar">
+                            <!-- Summary Table will be injected here -->
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead style="background-color: var(--color-primary);">
+                                    <tr>
+                                        <th class="px-3 py-3 text-left text-xs font-bold uppercase tracking-wider">ประเภทพืช</th>
+                                        <th class="px-3 py-3 text-right text-xs font-bold uppercase tracking-wider">พื้นที่รวม (ไร่)</th>
+                                        <th class="px-3 py-3 text-right text-xs font-bold uppercase tracking-wider">% สัดส่วน</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="summary-table-body" class="bg-white divide-y divide-gray-200">
+                                    <tr><td colspan="3" class="text-center py-4 text-gray-500">กำลังโหลดข้อมูล...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Part 2: Line Chart by Department (Full Width) - Overall Trend -->
+                    <div class="card p-6 md:p-8">
+                        <h2 class="text-2xl font-semibold mb-6 border-b pb-2" style="border-color: var(--color-accent);">กราฟ Landuse รวมทุกแผนก</h2>
+                        <div class="h-96">
+                            <canvas id="lineChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Part 3: Departmental Bar Charts (Full Width) - Specific Detail -->
+                    <div class="card p-6 md:p-8 mt-6">
+                        <h2 class="text-2xl font-semibold mb-6 border-b pb-2" style="border-color: var(--color-accent);">กราฟ Landuse แยกรายแผนก (แยกตามประเภทพืช)</h2>
+                        <div id="department-charts-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                            <!-- Department-specific charts will be injected here -->
+                        </div>
+                        <p id="no-department-charts-msg" class="text-center text-gray-500 mt-4 hidden">ยังไม่มีข้อมูล Landuse สำหรับการแสดงกราฟรายแผนก</p>
+                    </div>
+
+                    <!-- Part 4: Employee Line Charts (New) -->
+                    <div class="card p-6 md:p-8 mt-6">
+                        <h2 class="text-2xl font-semibold mb-6 border-b pb-2" style="border-color: var(--color-secondary);">กราฟเปรียบเทียบประเภทพืชรายพนักงาน (กราฟเส้น)</h2>
+                        <p class="text-sm text-gray-500 mb-4">แสดงพื้นที่ (ไร่) ของแต่ละประเภทพืชเทียบกับรหัสพนักงานภายในแผนกนั้นๆ</p>
+                        <div id="employee-line-charts-container" class="grid grid-cols-1 gap-8">
+                            <!-- Employee-specific line charts will be injected here -->
+                        </div>
+                        <p id="no-employee-line-charts-msg" class="text-center text-gray-500 mt-4 hidden">ยังไม่มีข้อมูล Landuse สำหรับการแสดงกราฟรายพนักงาน</p>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <!-- 3. Data Management Tab -->
+            <div id="manage-tab" class="tab-content hidden">
+                <div class="card p-6 md:p-10">
+                    <h2 class="text-2xl font-semibold mb-6 border-b pb-2" style="border-color: var(--color-secondary);">จัดการข้อมูล (แก้ไข/ลบ)</h2>
+
+                    <!-- Filters -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <div>
+                            <label for="filter-department" class="block text-sm font-medium mb-1">กรองตามแผนก</label>
+                            <select id="filter-department" onchange="filterManagementTable()" class="w-full p-2 border rounded-lg" style="border-color: #DCBCEB; outline-color: var(--color-accent);">
+                                <option value="">--- ทั้งหมด ---</option>
+                                <script>
+                                    for(let i=1; i<=9; i++) {
+                                        document.write(`<option value="แผนก ${i}">แผนก ${i}</option>`);
+                                    }
+                                </script>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="filter-employeeId" class="block text-sm font-medium mb-1">กรองตามรหัสพนักงาน</label>
+                            <!-- เปลี่ยนจาก Select เป็น Input Text เพื่อให้สามารถพิมพ์ค้นหาได้ -->
+                            <input type="text" id="filter-employeeId" oninput="filterManagementTable()" placeholder="พิมพ์รหัสพนักงาน..." class="w-full p-2 border rounded-lg" style="border-color: #DCBCEB; outline-color: var(--color-accent);">
+                            
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="fetchAndDisplayData(true)" class="btn-primary w-full py-2 rounded-lg">
+                                โหลดข้อมูลใหม่
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Data Table -->
+                    <div id="data-management-container" class="overflow-x-auto custom-scrollbar mt-4">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead style="background-color: var(--color-secondary);">
+                                <tr>
+                                    <!-- **เวลาบันทึก (Timestamp) ถูกนำออกแล้ว** -->
+                                    <th class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider">แผนก</th>
+                                    <th class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider">รหัสพนักงาน</th>
+                                    <th class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider">ประเภทพืช</th>
+                                    <th class="px-4 py-3 text-right text-xs font-bold uppercase tracking-wider">จำนวนแปลง</th>
+                                    <th class="px-4 py-3 text-right text-xs font-bold uppercase tracking-wider">พื้นที่ไร่</th>
+                                    <th class="px-4 py-3 text-center text-xs font-bold uppercase tracking-wider">ดำเนินการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="management-table-body" class="bg-white divide-y divide-gray-200">
+                                <!-- Colspan เปลี่ยนจาก 7 เป็น 6 -->
+                                <tr><td colspan="6" class="text-center py-6 text-gray-500">กรุณากด "โหลดข้อมูลใหม่" หรือ บันทึกข้อมูลเพื่อแสดงผล</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Modal (SweetAlert2) -->
+            <script>
+                // SweetAlert2 is used for the modal, so no need for a separate HTML modal block.
+            </script>
+
+        </div>
+    </div>
+
+    <script>
+        // --- Configuration ---
+        // !!! สำคัญมาก: กรุณาเปลี่ยน URL ด้านล่างนี้เป็น Web app URL ที่ได้จากการ Deploy Google Apps Script ของท่านเอง
+        const GS_URL = "https://script.google.com/macros/s/AKfycbzqyuQz_yX81OLDeAFgIabuDTRRc1UQs0CdkCCgryj9_RKzBnY-X24O02VwvRhB7hjXoA/exec"; 
+        
+        const DEPARTMENT_EMPLOYEES = {
+            "แผนก 1": ["6208", "6452", "6363", "6309", "6311", "6312", "6314", "6446", "6444", "6447"],
+            "แผนก 2": ["6365", "6305", "6391", "6453", "6454", "6471", "6306", "6455", "6456", "6457"],
+            "แผนก 3": ["6063", "6302", "6307", "6288", "6445", "6468", "6379", "6462", "6481"],
+            "แผนก 4": ["6301", "6374", "6474", "6371", "6382", "6373", "6464", "6380"],
+            "แผนก 5": ["6323", "6324", "6325", "6377", "6463", "6378"],
+            "แผนก 6": ["6368", "6369", "6370", "6381", "6451", "6466"],
+            "แผนก 7": ["1179", "6480", "6415", "6413", "6372", "6322", "6479"],
+            "แผนก 8": ["6308", "6472", "6461", "6460", "6458", "6476", "6375"],
+            "แผนก 9": ["6473", "6367", "6483", "6467", "6482", "6376", "6475"],
+        };
+
+        const PLANT_COLORS = {
+            "อ้อยGPS": '#007040',        // เขียวกสิกร (Kasikorn Green)
+            "อ้อยGPSพืชอื่น": '#E53935', // แดง (Red)
+            "อ้อยทั่วไป": '#C5E1A5',     // เขียวอ่อน (Pale Lime Green)
+            "มันสำปะหลัง": '#7E57C2',    // ม่วง (Medium Purple)
+            "นาข้าว": '#FFEB3B',         // เหลือง (Bright Yellow)
+            "อื่นๆ": '#BDBDBD',          // เทาอ่อน (Light Gray)
+        };
+        
+        // Global state for fetched data
+        let allData = [];
+        let pieChartInstance = null;
+        let lineChartInstance = null; // This will hold the overall multi-series line chart
+        let departmentChartInstances = {}; // To store instances of departmental charts
+
+        // --- Utility Functions ---
+        
+        /** Converts number to string with comma separators and limits decimal places */
+        function formatNumber(num, decimals = 2) {
+            if (typeof num !== 'number') return num;
+            return num.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        }
+
+        /** Cleans string for float conversion, including removing commas */
+        function cleanNumber(value) {
+            if (typeof value === 'number') return value;
+            return parseFloat(String(value).replace(/,/g, ''));
+        }
+
+        // --- Tab Management ---
+
+        /** Shows the selected tab and updates button styles */
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            document.getElementById(`${tabName}-tab`).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`tab-${tabName}-btn`).classList.add('active');
+
+            // Load data/charts when entering Dashboard or Manage tab
+            if (tabName === 'dashboard' && allData.length === 0) {
+                fetchAndDisplayData();
+            } else if (tabName === 'dashboard') {
+                updateDashboardCharts(allData);
+            } else if (tabName === 'manage' && allData.length === 0) {
+                fetchAndDisplayData(true);
+            } else if (tabName === 'manage') {
+                filterManagementTable(); // Use filter to render the table
+            }
+        }
+
+        // --- Data Entry (Home) Logic ---
+        
+        /** Updates the Employee ID dropdown based on the selected Department */
+        document.getElementById('department').addEventListener('change', function() {
+            const selectedDept = this.value;
+            const employeeIdDropdown = document.getElementById('employeeId');
+            
+            // Clear previous options
+            employeeIdDropdown.innerHTML = '<option value="" disabled selected>--- เลือกรหัสพนักงาน (ต้องเลือกแผนกก่อน) ---</option>';
+            employeeIdDropdown.disabled = true;
+            employeeIdDropdown.classList.add('bg-gray-100');
+
+            if (selectedDept && DEPARTMENT_EMPLOYEES[selectedDept]) {
+                DEPARTMENT_EMPLOYEES[selectedDept].forEach(id => {
+                    const option = document.createElement('option');
+                    option.value = id.trim();
+                    option.textContent = id.trim();
+                    employeeIdDropdown.appendChild(option);
+                });
+                employeeIdDropdown.disabled = false;
+                employeeIdDropdown.classList.remove('bg-gray-100');
+            }
+        });
+
+        /** Adds formatting for Area Rai input */
+        document.getElementById('areaRai').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/[^0-9.]/g, ''); // Remove non-numeric except dot
+            const parts = value.split('.');
+            
+            // Format integer part with commas
+            const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            
+            // Handle decimal part (limit to 2 places)
+            let decimalPart = parts.length > 1 ? parts[1].substring(0, 2) : '';
+
+            // Reconstruct value
+            if (parts.length > 1) {
+                e.target.value = integerPart + '.' + decimalPart;
+            } else {
+                e.target.value = integerPart;
+            }
+        });
+
+        /** Adds formatting for Plot Count input (integer only) */
+        document.getElementById('plotCount').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/[^0-9]/g, ''); // Remove non-numeric
+            e.target.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        });
+
+
+        /** Handles form submission via JSONP to Google Apps Script */
+        document.getElementById('landuse-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const rawAreaRai = document.getElementById('areaRai').value;
+            const rawPlotCount = document.getElementById('plotCount').value;
+
+            // Validate Area Rai to be a number
+            const areaRaiValue = cleanNumber(rawAreaRai);
+            const plotCountValue = cleanNumber(rawPlotCount);
+
+            if (!document.getElementById('department').value || !document.getElementById('employeeId').value || !document.getElementById('plantType').value) {
+                Swal.fire('ข้อผิดพลาด', 'กรุณาเลือก แผนก, รหัสพนักงาน และ ประเภทพืช ให้ครบถ้วน', 'error');
+                return;
+            }
+
+            if (isNaN(areaRaiValue) || isNaN(plotCountValue)) {
+                Swal.fire('ข้อผิดพลาด', 'กรุณากรอกตัวเลขที่ถูกต้องสำหรับจำนวนแปลงและพื้นที่ไร่', 'error');
+                return;
+            }
+
+            // Show loading alert
+            Swal.fire({
+                title: 'กำลังบันทึกข้อมูล...',
+                text: 'กรุณารอสักครู่ ระบบกำลังส่งข้อมูลไปยัง Google Sheet',
+                icon: 'info',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            const formData = new FormData(form);
+            let url = `${GS_URL}?action=submit&callback=handleResponse`;
+
+            // Append form data, using cleaned numbers
+            url += `&department=${encodeURIComponent(formData.get('department'))}`;
+            url += `&employeeId=${encodeURIComponent(formData.get('employeeId'))}`;
+            url += `&plantType=${encodeURIComponent(formData.get('plantType'))}`;
+            url += `&plotCount=${encodeURIComponent(plotCountValue)}`;
+            url += `&areaRai=${encodeURIComponent(areaRaiValue)}`;
+            
+            // JSONP implementation
+            const script = document.createElement('script');
+            script.src = url;
+            document.head.appendChild(script);
+            
+            // Remove the script tag after execution
+            script.onload = () => document.head.removeChild(script);
+        });
+
+        /** Global callback function for JSONP response */
+        window.handleResponse = function(response) {
+            if (response.status === 'success') {
+                Swal.fire('บันทึกสำเร็จ!', response.message, 'success');
+                document.getElementById('landuse-form').reset();
+                // Reset employee ID dropdown state
+                const employeeIdDropdown = document.getElementById('employeeId');
+                employeeIdDropdown.innerHTML = '<option value="" disabled selected>--- เลือกรหัสพนักงาน (ต้องเลือกแผนกก่อน) ---</option>';
+                employeeIdDropdown.disabled = true;
+                employeeIdDropdown.classList.add('bg-gray-100');
+                
+                // Refresh data if the user goes to Dashboard/Manage
+                fetchAndDisplayData(); 
+            } else {
+                Swal.fire('บันทึกไม่สำเร็จ', `ข้อผิดพลาด: ${response.message}`, 'error');
+            }
+        };
+
+
+        // --- Data Fetching (Used by Dashboard and Manage) ---
+
+        /** Fetches data from Google Apps Script */
+        function fetchAndDisplayData(isManagementTab = false) {
+             // We assume GS_URL is set correctly here
+            
+            // Only show loading if we are explicitly asked to refresh data (like clicking the button) 
+            // or if we are loading for the first time on a display tab.
+            if (isManagementTab || allData.length === 0) {
+                 Swal.fire({
+                    title: 'กำลังโหลดข้อมูล...',
+                    text: 'ดึงข้อมูลจาก Google Sheet',
+                    icon: 'info',
+                    allowOutsideClick: false,
+                    didOpen: () => {
+                        Swal.showLoading();
+                    }
+                });
+            }
+
+            const url = `${GS_URL}?action=read&callback=handleReadResponse`;
+            const script = document.createElement('script');
+            script.src = url;
+            document.head.appendChild(script);
+            script.onload = () => document.head.removeChild(script);
+            
+            // Use a specific property to know which tab called the fetch
+            window.isManagementTab = isManagementTab;
+        }
+
+        /** Global callback for read data response */
+        window.handleReadResponse = function(response) {
+            Swal.close();
+
+            if (response.status === 'success') {
+                allData = response.data || [];
+                
+                // Only render if the respective tab is currently visible
+                if (document.getElementById('manage-tab').classList.contains('active')) {
+                    filterManagementTable(); // Apply current filters
+                }
+                
+                if (document.getElementById('dashboard-tab').classList.contains('active')) {
+                    updateDashboardCharts(allData);
+                }
+
+            } else {
+                Swal.fire('ข้อผิดพลาดในการโหลดข้อมูล', `Error: ${response.message}`, 'error');
+                allData = [];
+                updateDashboardCharts([]);
+                renderManagementTable([]);
+            }
+        };
+
+        // --- 2. Dashboard Logic ---
+
+        /** Aggregates data and updates the charts/summary table */
+        function updateDashboardCharts(data) {
+            // Standard labels for Department and Plant Type
+            const fixedDeptLabels = ["แผนก 1", "แผนก 2", "แผนก 3", "แผนก 4", "แผนก 5", "แผนก 6", "แผนก 7", "แผนก 8", "แผนก 9"];
+            const fixedPlantLabels = Object.keys(PLANT_COLORS);
+            
+            // 1. Unified Aggregation (Group by [Plant Type] AND [Department] AND [Employee ID])
+            const aggregated = data.reduce((acc, item) => {
+                const plant = item['ประเภทพืช'];
+                const area = cleanNumber(item['พื้นที่ไร่']);
+                const dept = item['แผนก'];
+                const empId = item['รหัสพนักงาน']; // New
+
+                // a. Aggregation for Pie Chart (Total Area by Plant Type)
+                acc.plantArea[plant] = (acc.plantArea[plant] || 0) + area;
+
+                // b. Aggregation for Departmental/Overall Line Charts
+                if (dept) {
+                    if (!acc.areaByDeptAndPlant[dept]) {
+                        acc.areaByDeptAndPlant[dept] = {};
+                        acc.deptTotals[dept] = 0;
+                    }
+                    acc.areaByDeptAndPlant[dept][plant] = (acc.areaByDeptAndPlant[dept][plant] || 0) + area;
+                    acc.deptTotals[dept] += area;
+                }
+
+                // c. NEW: Aggregation for Employee Line Charts
+                if (dept && empId && plant) {
+                    if (!acc.areaByDeptAndEmployeeAndPlant[dept]) {
+                        acc.areaByDeptAndEmployeeAndPlant[dept] = {};
+                    }
+                    if (!acc.areaByDeptAndEmployeeAndPlant[dept][empId]) {
+                        acc.areaByDeptAndEmployeeAndPlant[dept][empId] = {};
+                    }
+                    acc.areaByDeptAndEmployeeAndPlant[dept][empId][plant] = (acc.areaByDeptAndEmployeeAndPlant[dept][empId][plant] || 0) + area;
+                }
+                
+                return acc;
+            }, { 
+                plantArea: {},             // Total Area by Plant Type (for Pie Chart)
+                areaByDeptAndPlant: {},    // Area by Department and Plant Type (for Line/Bar Charts - Dept Aggregate)
+                deptTotals: {},            // Total Area by Department (for filtering which chart to show)
+                areaByDeptAndEmployeeAndPlant: {} // NEW: Dept -> Employee ID -> Plant Type -> Area
+            });
+
+            // Total Area Calculation for Pie Chart
+            const totalArea = Object.values(aggregated.plantArea).reduce((sum, area) => sum + area, 0);
+
+            // --- Part 1: Pie Chart & Summary Table (by Plant Type) ---
+            
+            // Ensure all fixed plant types are included, even if area is zero
+            const pieData = fixedPlantLabels.map(label => aggregated.plantArea[label] || 0);
+            const pieColors = fixedPlantLabels.map(label => PLANT_COLORS[label]);
+
+            // Update Pie Chart
+            if (pieChartInstance) pieChartInstance.destroy();
+            const pieCtx = document.getElementById('pieChart').getContext('2d');
+            
+            pieChartInstance = new Chart(pieCtx, {
+                type: 'pie',
+                data: {
+                    labels: fixedPlantLabels,
+                    datasets: [{
+                        data: pieData,
+                        backgroundColor: pieColors,
+                        hoverOffset: 16
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right' },
+                        title: { display: false }
+                    }
+                }
+            });
+            
+            // Update Summary Table (Horizontal)
+            const summaryBody = document.getElementById('summary-table-body');
+            summaryBody.innerHTML = '';
+            
+            if (totalArea > 0) {
+                fixedPlantLabels.forEach((label, index) => {
+                    const area = pieData[index];
+                    const percentage = (area / totalArea) * 100;
+
+                    const row = `
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-3 py-3 whitespace-nowrap font-medium flex items-center">
+                                <span class="inline-block w-3 h-3 rounded-full mr-2" style="background-color: ${pieColors[index]}"></span>
+                                ${label}
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-right font-bold">${formatNumber(area)}</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-right text-gray-600">${formatNumber(percentage, 2)}%</td>
+                        </tr>
+                    `;
+                    summaryBody.insertAdjacentHTML('beforeend', row);
+                });
+                // Add total row
+                summaryBody.insertAdjacentHTML('beforeend', `
+                    <tr class="font-extrabold" style="background-color: var(--color-background);">
+                        <td class="px-3 py-3 whitespace-nowrap">รวมทั้งหมด</td>
+                        <td class="px-3 py-3 whitespace-nowrap text-right">${formatNumber(totalArea)}</td>
+                        <td class="px-3 py-3 whitespace-nowrap text-right">100.00%</td>
+                    </tr>
+                `);
+            } else {
+                 summaryBody.innerHTML = '<tr><td colspan="3" class="text-center py-4 text-gray-500">ไม่มีข้อมูลพื้นที่ Landuse</td></tr>';
+            }
+
+
+            // --- Part 2: Overall Line Chart (Plant Type vs. Department) ---
+
+            const lineDatasets = fixedPlantLabels.map(plantType => {
+                const color = PLANT_COLORS[plantType] || '#BDBDBD'; // Get color
+                const dataPoints = fixedDeptLabels.map(dept => {
+                    // Get the area for this plant type in this department, default to 0
+                    return aggregated.areaByDeptAndPlant[dept]?.[plantType] || 0;
+                });
+
+                return {
+                    label: plantType,
+                    data: dataPoints,
+                    backgroundColor: color,
+                    borderColor: color,
+                    fill: false,
+                    tension: 0.2
+                };
+            });
+            
+            // Update Line Chart
+            if (lineChartInstance) lineChartInstance.destroy();
+            const lineCtx = document.getElementById('lineChart').getContext('2d');
+            
+            lineChartInstance = new Chart(lineCtx, {
+                type: 'line', 
+                data: {
+                    labels: fixedDeptLabels, // X-axis labels are Departments
+                    datasets: lineDatasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'พื้นที่ (ไร่)' }
+                        },
+                        x: {
+                             title: { display: true, text: 'แผนก' }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'top' },
+                        title: { display: false }
+                    }
+                }
+            });
+            
+            // --- Part 3: Departmental Bar Charts ---
+            const chartsContainer = document.getElementById('department-charts-container');
+            const noChartsMsg = document.getElementById('no-department-charts-msg');
+            chartsContainer.innerHTML = ''; // Clear previous charts
+            
+            let barChartsRendered = 0;
+
+            fixedDeptLabels.forEach(deptName => {
+                const deptData = aggregated.areaByDeptAndPlant[deptName];
+                const totalArea = aggregated.deptTotals[deptName] || 0;
+
+                // **Only render if the department has recorded data**
+                if (totalArea > 0 && deptData) {
+                    renderDepartmentBarChart(chartsContainer, deptName, deptData, fixedPlantLabels);
+                    barChartsRendered++;
+                }
+            });
+
+            if (barChartsRendered === 0) {
+                noChartsMsg.classList.remove('hidden');
+            } else {
+                noChartsMsg.classList.add('hidden');
+            }
+
+            // --- Part 4: Employee Line Charts (New) ---
+            renderAllDepartmentEmployeeLineCharts(aggregated.areaByDeptAndEmployeeAndPlant, fixedDeptLabels, fixedPlantLabels);
+        }
+
+        /** Renders a bar chart for a specific department (Plant Type vs. Area). */
+        function renderDepartmentBarChart(container, deptName, deptData, plantLabels) {
+            const chartId = `barChart-${deptName.replace(/\s/g, '-')}`;
+            
+            // Clear instance if exists
+            if (departmentChartInstances[chartId]) departmentChartInstances[chartId].destroy();
+
+            // Calculate total area for the title
+            const totalArea = plantLabels.reduce((sum, plant) => sum + (deptData[plant] || 0), 0);
+
+            const chartHtml = `
+                <div class="card p-4 border" style="border-color: var(--color-accent);">
+                    <h3 class="text-lg font-bold mb-3 text-center text-gray-700">
+                        ${deptName} <br>(รวม ${formatNumber(totalArea, 2)} ไร่)
+                    </h3>
+                    <div class="h-64 w-full">
+                        <canvas id="${chartId}"></canvas>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', chartHtml);
+
+            // Prepare data for the specific department chart
+            const chartData = plantLabels.map(plant => deptData[plant] || 0);
+
+            const dataset = {
+                label: 'พื้นที่ไร่',
+                data: chartData,
+                backgroundColor: plantLabels.map(plant => PLANT_COLORS[plant] || '#BDBDBD'),
+                borderWidth: 1,
+            };
+            
+            const ctx = document.getElementById(chartId).getContext('2d');
+            departmentChartInstances[chartId] = new Chart(ctx, {
+                type: 'bar', // ใช้ Bar Chart เพื่อเปรียบเทียบประเภทพืชที่แยกจากกัน
+                data: {
+                    labels: plantLabels,
+                    datasets: [dataset]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'พื้นที่ (ไร่)' }
+                        },
+                        x: {
+                            title: { display: false } // Plant Type is already the label
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: false }
+                    }
+                }
+            });
+        }
+
+
+        /** Renders all employee line charts, one for each department with data. */
+        function renderAllDepartmentEmployeeLineCharts(areaByDeptAndEmployeeAndPlant, fixedDeptLabels, fixedPlantLabels) {
+            const chartsContainer = document.getElementById('employee-line-charts-container');
+            const noChartsMsg = document.getElementById('no-employee-line-charts-msg');
+            chartsContainer.innerHTML = ''; // Clear previous charts
+            
+            // Clear old instances related to employee line charts (prefix 'employeeLineChart')
+            Object.keys(departmentChartInstances).forEach(key => {
+                if (key.startsWith('employeeLineChart-')) {
+                    departmentChartInstances[key].destroy();
+                    delete departmentChartInstances[key];
+                }
+            });
+            
+            let chartsRendered = 0;
+            
+            fixedDeptLabels.forEach(deptName => {
+                const deptData = areaByDeptAndEmployeeAndPlant[deptName];
+                
+                // Check if the department has any employee data recorded
+                if (deptData && Object.keys(deptData).length > 0) {
+                    renderDepartmentEmployeeLineChart(chartsContainer, deptName, deptData, fixedPlantLabels);
+                    chartsRendered++;
+                }
+            });
+
+            if (chartsRendered === 0) {
+                noChartsMsg.classList.remove('hidden');
+            } else {
+                noChartsMsg.classList.add('hidden');
+            }
+        }
+
+
+        /** Renders a line chart for a specific department (Plant Type vs. Employee ID). */
+        function renderDepartmentEmployeeLineChart(container, deptName, deptData, plantLabels) {
+            const chartId = `employeeLineChart-${deptName.replace(/\s/g, '-')}`;
+            
+            // 1. Get unique and sorted Employee IDs for X-axis
+            const employeeIds = Object.keys(deptData).sort((a, b) => {
+                // Sort numerically if possible, otherwise alphabetically
+                const numA = parseInt(a);
+                const numB = parseInt(b);
+                if (!isNaN(numA) && !isNaN(numB)) return numA - numB;
+                return a.localeCompare(b);
+            });
+            
+            // 2. Prepare datasets (one line per Plant Type)
+            const datasets = plantLabels.map(plantType => {
+                const color = PLANT_COLORS[plantType] || '#BDBDBD';
+                
+                // Data points: Area of 'plantType' for each employee ID in order
+                const dataPoints = employeeIds.map(empId => {
+                    return deptData[empId][plantType] || 0;
+                });
+                
+                // Only include datasets that have at least one data point > 0
+                if (dataPoints.some(d => d > 0)) {
+                    return {
+                        label: plantType,
+                        data: dataPoints,
+                        backgroundColor: color,
+                        borderColor: color,
+                        fill: false,
+                        tension: 0.2, // Smooth lines
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    };
+                }
+                return null;
+            }).filter(d => d !== null); // Filter out empty plant type lines
+            
+            if (datasets.length === 0) return; // Safety check
+
+            const chartHtml = `
+                <div class="card p-6 border" style="border-color: var(--color-secondary);">
+                    <h3 class="text-xl font-bold mb-4 text-gray-700">
+                        ${deptName} - พื้นที่ประเภทพืชเทียบรายพนักงาน
+                    </h3>
+                    <div class="h-80 w-full">
+                        <canvas id="${chartId}"></canvas>
+                    </div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', chartHtml);
+            
+            const ctx = document.getElementById(chartId).getContext('2d');
+            departmentChartInstances[chartId] = new Chart(ctx, { // Store instance
+                type: 'line', 
+                data: {
+                    labels: employeeIds, // X-axis is Employee IDs
+                    datasets: datasets
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'พื้นที่ (ไร่)' }
+                        },
+                        x: {
+                             title: { display: true, text: 'รหัสพนักงาน' }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'top' },
+                        title: { display: false }
+                    }
+                }
+            });
+        }
+
+
+        // --- 3. Data Management Logic (CRUD) ---
+
+        let currentData = [];
+
+        // Attach filter event listeners
+        document.getElementById('filter-department').addEventListener('change', filterManagementTable);
+        // Added input listener for text filter
+        document.getElementById('filter-employeeId').addEventListener('input', filterManagementTable);
+
+
+        /** Filters the table based on selected department and employee ID (text input search) */
+        function filterManagementTable() {
+            const deptFilter = document.getElementById('filter-department').value;
+            const idFilterText = document.getElementById('filter-employeeId').value.trim().toLowerCase(); // Use text input value
+
+            let filteredData = allData.filter(item => {
+                const matchesDept = !deptFilter || item['แผนก'] === deptFilter;
+                
+                // New filtering logic using includes() for partial text match
+                const employeeId = String(item['รหัสพนักงาน']).toLowerCase();
+                const matchesId = !idFilterText || employeeId.includes(idFilterText);
+                
+                return matchesDept && matchesId;
+            });
+            
+            renderManagementTable(filteredData);
+        }
+
+        /** Renders the data table with action buttons */
+        function renderManagementTable(data) {
+            currentData = data; // Store the currently displayed data
+            const tableBody = document.getElementById('management-table-body');
+            tableBody.innerHTML = '';
+            
+            // **Colspan ถูกเปลี่ยนจาก 7 เป็น 6**
+            if (data.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-gray-500">ไม่พบข้อมูลตามเงื่อนไขที่กรอง</td></tr>';
+                return;
+            }
+
+            data.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50';
+                row.innerHTML = `
+                    <!-- **นำคอลัมน์ Timestamp ออกแล้ว** -->
+                    <td class="px-4 py-3 whitespace-nowrap">${item['แผนก']}</td>
+                    <td class="px-4 py-3 whitespace-nowrap">${item['รหัสพนักงาน']}</td>
+                    <td class="px-4 py-3 whitespace-nowrap">${item['ประเภทพืช']}</td>
+                    <td class="px-4 py-3 whitespace-nowrap text-right">${formatNumber(cleanNumber(item['จำนวนแปลง']), 0)}</td>
+                    <td class="px-4 py-3 whitespace-nowrap text-right font-bold">${formatNumber(cleanNumber(item['พื้นที่ไร่']), 2)}</td>
+                    <td class="px-4 py-3 whitespace-nowrap text-center">
+                        <button onclick="editRecord('${item.ID}')" class="text-indigo-600 hover:text-indigo-900 font-medium px-2 py-1 rounded-md bg-indigo-100 hover:bg-indigo-200 text-sm">
+                            แก้ไข
+                        </button>
+                        <button onclick="deleteRecord('${item.ID}')" class="text-red-600 hover:text-red-900 font-medium px-2 py-1 rounded-md bg-red-100 hover:bg-red-200 text-sm ml-1">
+                            ลบ
+                        </button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        /** Handles the Edit action by showing a SweetAlert2 modal */
+        function editRecord(id) {
+            const record = allData.find(item => item.ID === id);
+            if (!record) {
+                Swal.fire('ข้อผิดพลาด', 'ไม่พบข้อมูลที่ต้องการแก้ไข', 'error');
+                return;
+            }
+            
+            const areaRaiValue = formatNumber(cleanNumber(record['พื้นที่ไร่']), 2);
+            const plotCountValue = formatNumber(cleanNumber(record['จำนวนแปลง']), 0);
+
+            // Generate department options
+            const deptOptions = Object.keys(DEPARTMENT_EMPLOYEES).map(dept => 
+                `<option value="${dept}" ${record['แผนก'] === dept ? 'selected' : ''}>${dept}</option>`
+            ).join('');
+
+            // Function to generate employee ID options for the modal
+            function getEmployeeOptions(selectedDept, selectedId) {
+                 const ids = DEPARTMENT_EMPLOYEES[selectedDept] || [];
+                 return ids.map(id => `<option value="${id.trim()}" ${String(selectedId).trim() === id.trim() ? 'selected' : ''}>${id.trim()}</option>`).join('');
+            }
+            let initialEmpOptions = getEmployeeOptions(record['แผนก'], String(record['รหัสพนักงาน']));
+
+
+            // Generate plant type options
+            const plantOptions = ["อ้อยGPS", "อ้อยGPSพืชอื่น", "อ้อยทั่วไป", "มันสำปะหลัง", "นาข้าว", "อื่นๆ"].map(plant => 
+                `<option value="${plant}" ${record['ประเภทพืช'] === plant ? 'selected' : ''}>${plant}</option>`
+            ).join('');
+
+
+            Swal.fire({
+                title: `แก้ไขข้อมูล Landuse`,
+                html: `
+                    <div id="edit-form-container" class="text-left mt-4">
+                        <input type="hidden" id="edit-id" value="${id}">
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium mb-1">แผนก</label>
+                            <select id="edit-department" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-offset-2" onchange="window.updateEditEmployeeOptions()">
+                                ${deptOptions}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium mb-1">รหัสพนักงาน</label>
+                            <select id="edit-employeeId" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-offset-2">
+                                ${initialEmpOptions}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium mb-1">ประเภทพืช</label>
+                            <select id="edit-plantType" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-offset-2">
+                                ${plantOptions}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium mb-1">จำนวนแปลง</label>
+                            <input type="text" id="edit-plotCount" value="${plotCountValue}" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-offset-2 text-right">
+                        </div>
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium mb-1">พื้นที่ไร่ (ไร่)</label>
+                            <input type="text" id="edit-areaRai" value="${areaRaiValue}" class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-offset-2 text-right font-bold">
+                            <p class="text-xs text-gray-500 mt-1">ID: ${record.ID}</p>
+                        </div>
+                    </div>
+                `,
+                focusConfirm: false,
+                showCancelButton: true,
+                confirmButtonText: 'บันทึกการแก้ไข',
+                cancelButtonText: 'ยกเลิก',
+                didOpen: () => {
+                    // Attach formatting listeners inside the modal
+                    document.getElementById('edit-areaRai').addEventListener('input', function(e) {
+                        let value = e.target.value.replace(/[^0-9.]/g, ''); 
+                        const parts = value.split('.');
+                        const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                        let decimalPart = parts.length > 1 ? parts[1].substring(0, 2) : '';
+
+                        if (parts.length > 1) {
+                            e.target.value = integerPart + '.' + decimalPart;
+                        } else {
+                            e.target.value = integerPart;
+                        }
+                    });
+                    document.getElementById('edit-plotCount').addEventListener('input', function(e) {
+                        let value = e.target.value.replace(/[^0-9]/g, ''); 
+                        e.target.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                    });
+                },
+                preConfirm: () => {
+                    // Pre-confirmation validation and data collection
+                    const department = document.getElementById('edit-department').value;
+                    const employeeId = document.getElementById('edit-employeeId').value;
+                    const plantType = document.getElementById('edit-plantType').value;
+                    const rawPlotCount = document.getElementById('edit-plotCount').value;
+                    const rawAreaRai = document.getElementById('edit-areaRai').value;
+                    
+                    const plotCount = cleanNumber(rawPlotCount);
+                    const areaRai = cleanNumber(rawAreaRai);
+
+                    if (!department || !employeeId || !plantType || isNaN(plotCount) || isNaN(areaRai)) {
+                        Swal.showValidationMessage('กรุณากรอกข้อมูลให้ครบถ้วนและถูกต้อง');
+                        return false;
+                    }
+                    
+                    return { id, department, employeeId, plantType, plotCount, areaRai };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    sendUpdateToServer(result.value);
+                }
+            });
+        }
+        
+        // Helper function for the edit modal's dynamic dropdown
+        window.updateEditEmployeeOptions = function() {
+            const selectedDept = document.getElementById('edit-department').value;
+            const employeeIdDropdown = document.getElementById('edit-employeeId');
+            
+            employeeIdDropdown.innerHTML = '';
+            const ids = DEPARTMENT_EMPLOYEES[selectedDept] || [];
+            ids.forEach(id => {
+                const option = document.createElement('option');
+                option.value = id.trim();
+                option.textContent = id.trim();
+                employeeIdDropdown.appendChild(option);
+            });
+        }
+
+        /** Sends the updated data to the server */
+        function sendUpdateToServer(data) {
+            
+            Swal.fire({
+                title: 'กำลังอัปเดตข้อมูล...',
+                text: 'กำลังบันทึกการเปลี่ยนแปลงไปยัง Google Sheet',
+                icon: 'info',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+            
+            let url = `${GS_URL}?action=update&callback=handleUpdateResponse`;
+            url += `&id=${encodeURIComponent(data.id)}`;
+            url += `&department=${encodeURIComponent(data.department)}`;
+            url += `&employeeId=${encodeURIComponent(data.employeeId)}`;
+            url += `&plantType=${encodeURIComponent(data.plantType)}`;
+            url += `&plotCount=${encodeURIComponent(data.plotCount)}`;
+            url += `&areaRai=${encodeURIComponent(data.areaRai)}`;
+            
+            const script = document.createElement('script');
+            script.src = url;
+            document.head.appendChild(script);
+            script.onload = () => document.head.removeChild(script);
+        }
+        
+        /** Global callback for update data response */
+        window.handleUpdateResponse = function(response) {
+            if (response.status === 'success') {
+                Swal.fire('อัปเดตสำเร็จ!', response.message, 'success');
+                fetchAndDisplayData(true); // Re-fetch and re-render the manage table
+            } else {
+                Swal.fire('อัปเดตไม่สำเร็จ', `ข้อผิดพลาด: ${response.message}`, 'error');
+            }
+        };
+
+        /** Handles the Delete action */
+        function deleteRecord(id) {
+            Swal.fire({
+                title: 'คุณแน่ใจหรือไม่?',
+                text: "ข้อมูลนี้จะถูกลบออกจากระบบอย่างถาวร!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#E53935',
+                cancelButtonColor: '#BDBDBD',
+                confirmButtonText: 'ใช่, ลบเลย!',
+                cancelButtonText: 'ยกเลิก'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    sendDeleteToServer(id);
+                }
+            });
+        }
+
+        /** Sends the delete request to the server */
+        function sendDeleteToServer(id) {
+            
+            Swal.fire({
+                title: 'กำลังดำเนินการลบ...',
+                icon: 'info',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+            
+            const url = `${GS_URL}?action=delete&callback=handleDeleteResponse&id=${encodeURIComponent(id)}`;
+            const script = document.createElement('script');
+            script.src = url;
+            document.head.appendChild(script);
+            script.onload = () => document.head.removeChild(script);
+        }
+        
+        /** Global callback for delete data response */
+        window.handleDeleteResponse = function(response) {
+            if (response.status === 'success') {
+                Swal.fire('ลบสำเร็จ!', response.message, 'success');
+                fetchAndDisplayData(true); // Re-fetch and re-render the manage table
+            } else {
+                Swal.fire('ลบไม่สำเร็จ', `ข้อผิดพลาด: ${response.message}`, 'error');
+            }
+        };
+
+
+        // --- Initialization ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial load: show home tab
+            showTab('home'); 
+            
+            // Preload data for dashboard/manage view (in the background)
+            fetchAndDisplayData();
+        });
+
+    </script>
+</body>
+</html>
